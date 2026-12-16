@@ -5,7 +5,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const store={get(k,d){try{const v=localStorage.getItem('rk-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('rk-'+k,JSON.stringify(v))}catch(e){}}};
 const NAMES={uvod:'Uvod in ISO/OSI',fiz:'Fizična plast',pov:'Povezavna plast',omr:'Omrežna plast'};
-const PAGES={uvod:'uvod.html',fiz:'fizicna.html',pov:'povezavna.html',omr:'omrezna.html'};
+const PAGES={uvod:'uvod/',fiz:'fizicna/',pov:'povezavna/',omr:'omrezna/'};
 const col=n=>{const s=document.createElement('span');s.style.color=`var(--${n})`;s.style.display='none';document.body.appendChild(s);const c=getComputedStyle(s).color;s.remove();return c};
 const D=window.RK;
 

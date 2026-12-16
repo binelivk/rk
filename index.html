@@ -13,23 +13,23 @@
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="logo" href="index.html" aria-label="Domov">RK</a><nav class="nav" aria-label="Poglavja"><a href="index.html" aria-current="page">Domov</a><a href="uvod.html">1 · Uvod in OSI</a><a href="fizicna.html">2 · Fizična plast</a><a href="povezavna.html">3 · Povezavna plast</a><a href="omrezna.html">4 · Omrežna plast</a><a href="ponovitev.html">Ponovitev</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="./" aria-label="Domov">RK</a><nav class="nav" aria-label="Poglavja"><a href="./" aria-current="page">Domov</a><a href="uvod/">1 · Uvod in OSI</a><a href="fizicna/">2 · Fizična plast</a><a href="povezavna/">3 · Povezavna plast</a><a href="omrezna/">4 · Omrežna plast</a><a href="ponovitev/">Ponovitev</a></nav></div></header>
 <section class="hero"><div class="wrap grid">
 <div>
 <span class="kicker">Računalniške komunikacije</span>
 <h1>Od bita do paketa, plast za plastjo</h1>
 <p class="lead">Zapiski predavanj kot interaktivna stran. Klikaj po plasteh modela ISO/OSI, preizkusi kalkulatorje, reši kvize in vadi naloge, ki se ob vsakem kliku generirajo na novo.</p>
-<p><a href="ponovitev.html" style="color:#fff;font-weight:600">Takoj na ponovitev →</a></p>
+<p><a href="ponovitev/" style="color:#fff;font-weight:600">Takoj na ponovitev →</a></p>
 </div>
 <div><div id="osi"></div></div>
 </div></section>
 <main class="wrap">
 <h2>Poglavja</h2>
 <div class="cols3">
-<a class="chap" href="uvod.html" style="--c:var(--slate)"><div class="n">1</div><h3>Uvod in ISO/OSI</h3><p class="muted">Zgodovina telekomunikacij, dostopovna omrežja, protokoli, servisi in sedem plasti.</p><div data-prog="uvod"></div></a>
-<a class="chap" href="fizicna.html" style="--c:var(--red)"><div class="n">2</div><h3>Fizična plast</h3><p class="muted">Signali, modulacija, Nyquist, Carson, mediji in sinhronizacija.</p><div data-prog="fiz"></div></a>
-<a class="chap" href="povezavna.html" style="--c:var(--slate)"><div class="n">3</div><h3>Povezavna plast</h3><p class="muted">Okvirji, vrivanje, pariteta, Hamming, CRC, ALOHA, CSMA, Ethernet, WiFi, ARP, stikala.</p><div data-prog="pov"></div></a>
-<a class="chap" href="omrezna.html" style="--c:var(--red)"><div class="n">4</div><h3>Omrežna plast</h3><p class="muted">IPv4 in podomrežja, DHCP, NAT, fragmentacija, ICMP, usmerjanje in Dijkstra.</p><div data-prog="omr"></div></a>
+<a class="chap" href="uvod/" style="--c:var(--slate)"><div class="n">1</div><h3>Uvod in ISO/OSI</h3><p class="muted">Zgodovina telekomunikacij, dostopovna omrežja, protokoli, servisi in sedem plasti.</p><div data-prog="uvod"></div></a>
+<a class="chap" href="fizicna/" style="--c:var(--red)"><div class="n">2</div><h3>Fizična plast</h3><p class="muted">Signali, modulacija, Nyquist, Carson, mediji in sinhronizacija.</p><div data-prog="fiz"></div></a>
+<a class="chap" href="povezavna/" style="--c:var(--slate)"><div class="n">3</div><h3>Povezavna plast</h3><p class="muted">Okvirji, vrivanje, pariteta, Hamming, CRC, ALOHA, CSMA, Ethernet, WiFi, ARP, stikala.</p><div data-prog="pov"></div></a>
+<a class="chap" href="omrezna/" style="--c:var(--red)"><div class="n">4</div><h3>Omrežna plast</h3><p class="muted">IPv4 in podomrežja, DHCP, NAT, fragmentacija, ICMP, usmerjanje in Dijkstra.</p><div data-prog="omr"></div></a>
 </div>
 <div class="cols" style="margin-top:28px">
 <div>

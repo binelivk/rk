@@ -12,5 +12,5 @@ Vsebina strani je v `_build/pages/*.html` (brez glave in navigacije). Po spremem
 python3 _build/build.py
 ```
 
-Skripta ustvari `index.html`, `uvod.html`, `fizicna.html`, `povezavna.html`, `omrezna.html` in `ponovitev.html`.
+Skripta ustvari `index.html` (domača stran, `/rk/`) ter mape `uvod/`, `fizicna/`, `povezavna/`, `omrezna/` in `ponovitev/` z `index.html`, zato so naslovi čisti, npr. `/rk/uvod/`.
 Vprašanja za kvize, kartice in zanimivosti so v `data.js`, interaktivni deli v `app.js`, slog v `style.css`.
