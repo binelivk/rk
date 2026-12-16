@@ -308,9 +308,9 @@ function generator(){const el=$('#gen');if(!el)return;
 }
 
 /* ---------- popup ---------- */
-function popup(){const el=$('#pop');if(!el)return;let seen=false;try{seen=sessionStorage.getItem('rk-pop')}catch(e){}if(seen)return;
+function popup(){const el=$('#pop');if(!el)return;
   const x=$('#popX'),c=$('#popC');let n=4;el.hidden=false;c.textContent=n;
-  const close=()=>{el.hidden=true;try{sessionStorage.setItem('rk-pop','1')}catch(e){}};
+  const close=()=>{el.hidden=true};
   const t=setInterval(()=>{n--;if(n>0){c.textContent=n}else{clearInterval(t);c.textContent='';x.classList.add('show');x.focus()}},1000);
   x.onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&x.classList.contains('show'))close()});
 }

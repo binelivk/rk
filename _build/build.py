@@ -29,8 +29,7 @@ HEAD = """<!DOCTYPE html>
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="{home}" aria-label="Domov">RK</a><nav class="nav" aria-label="Poglavja">{nav}</nav><a class="joinbtn" href="https://www.sds.si/pridruzi-se/">Pridruži se</a></div></header>
 """
-FOOT = """<div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="popT"><div class="popbox"><span class="popcount" id="popC"></span><button class="popx" id="popX" aria-label="Zapri">×</button><h2 id="popT">Pridruži se</h2><p>Več o tem, kako se pridružiš, najdeš na spodnji povezavi.</p><a class="go" href="https://www.sds.si/pridruzi-se/">Na sds.si/pridruzi-se</a></div></div>
-<footer><div class="wrap">Interaktivni zapiski za predmet Računalniške komunikacije. Narejeno iz zapiskov predavanj; pri izpitu velja to, kar je povedano na predavanjih in vajah.</div></footer>
+FOOT = """<footer><div class="wrap">Interaktivni zapiski za predmet Računalniške komunikacije. Narejeno iz zapiskov predavanj; pri izpitu velja to, kar je povedano na predavanjih in vajah.</div></footer>
 <script src="{pre}data.js"></script>
 <script src="{pre}app.js"></script>
 </body>
