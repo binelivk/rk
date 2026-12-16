@@ -13,7 +13,7 @@
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="logo" href="../" aria-label="Domov">RK</a><nav class="nav" aria-label="Poglavja"><a href="../">Domov</a><a href="../uvod/">1 · Uvod in OSI</a><a href="../fizicna/">2 · Fizična plast</a><a href="../povezavna/">3 · Povezavna plast</a><a href="../omrezna/" aria-current="page">4 · Omrežna plast</a><a href="../ponovitev/">Ponovitev</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="../" aria-label="Domov">RK</a><nav class="nav" aria-label="Poglavja"><a href="../">Domov</a><a href="../uvod/">1 · Uvod in OSI</a><a href="../fizicna/">2 · Fizična plast</a><a href="../povezavna/">3 · Povezavna plast</a><a href="../omrezna/" aria-current="page">4 · Omrežna plast</a><a href="../ponovitev/">Ponovitev</a></nav><a class="joinbtn" href="https://www.sds.si/pridruzi-se/">Pridruži se</a></div></header>
 <section class="hero"><div class="wrap grid">
 <div><span class="kicker">Poglavje 4</span><h1>Omrežna plast</h1><p class="lead">Prenos med napravami v različnih omrežjih, po najprimernejši poti in čez več usmerjevalnikov. Transportna plast skrbi za proces–proces, omrežna za naprava–naprava.</p>
 <p style="color:#d7e7ef">Naloge: naslavljanje (IP), usmerjanje, obvestila o napakah (ICMP), delo z datagrami (fragmentacija, TTL, preverjanje glave), enkapsulacija segmenta v datagram.</p></div>

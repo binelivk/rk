@@ -27,7 +27,7 @@ HEAD = """<!DOCTYPE html>
 <script>new MutationObserver(()=>{{for(const c of document.querySelectorAll('.stack td:not([data-l])')){{let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}}}).observe(document,{{childList:true,subtree:true}})</script>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="logo" href="{home}" aria-label="Domov">RK</a><nav class="nav" aria-label="Poglavja">{nav}</nav></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="{home}" aria-label="Domov">RK</a><nav class="nav" aria-label="Poglavja">{nav}</nav><a class="joinbtn" href="https://www.sds.si/pridruzi-se/">Pridruži se</a></div></header>
 """
 FOOT = """<footer><div class="wrap">Interaktivni zapiski za predmet Računalniške komunikacije. Narejeno iz zapiskov predavanj; pri izpitu velja to, kar je povedano na predavanjih in vajah.</div></footer>
 <script src="{pre}data.js"></script>
