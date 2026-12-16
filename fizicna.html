@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 · Fizična plast · RK</title>
+<meta name="claude:search" content="Drugo poglavje interaktivnih zapiskov Računalniške komunikacije: signali in sinus z drsniki, analogno in digitalno, modulacije ASK, FSK, PSK in QAM z izrisom, Carsonovo pravilo, Nyquistov izrek z demonstracijo prekrivanja, žični in brezžični mediji, smernost in sinhronizacija prenosa ter kviz.">
+<meta name="description" content="Drugo poglavje interaktivnih zapiskov Računalniške komunikacije: signali in sinus z drsniki, analogno in digitalno, modulacije ASK, FSK, PSK in QAM z izrisom, Carsonovo pravilo, Nyquistov izrek z demonstracijo prekrivanja, žični in brezžični mediji, smernost in sinhronizacija prenosa ter kviz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="index.html" aria-label="Domov">RK</a><nav class="nav" aria-label="Poglavja"><a href="index.html">Domov</a><a href="uvod.html">1 · Uvod in OSI</a><a href="fizicna.html" aria-current="page">2 · Fizična plast</a><a href="povezavna.html">3 · Povezavna plast</a><a href="omrezna.html">4 · Omrežna plast</a><a href="ponovitev.html">Ponovitev</a></nav></div></header>
+<section class="hero"><div class="wrap grid">
+<div><span class="kicker">Poglavje 2</span><h1>Fizična plast</h1><p class="lead">Kako bit postane napetost, svetloba ali radijski val. Fizična plast prenaša bite po kanalu: mediju, po katerem se signal širi od oddajnika do sprejemnika.</p>
+<p style="color:#d7e7ef">Mediji: baker (UTP/STP, koaks), steklo (optika), zrak (IR, Wi-Fi, Bluetooth, mobilna omrežja), vakuum (sateliti).</p></div>
+<div style="background:var(--card);color:var(--ink);padding:16px;border-radius:12px">
+<canvas id="sine" aria-label="Sinusni signal"></canvas>
+<div class="row" style="margin-top:10px">
+<div><label for="sA">Amplituda A = <span id="sAv"></span></label><input type="range" id="sA" min="1" max="5" value="4"></div>
+<div><label for="sF">Frekvenca f = <span id="sFv"></span> Hz</label><input type="range" id="sF" min="1" max="8" value="2"></div>
+<div><label for="sP">Faza φ = <span id="sPv"></span>°</label><input type="range" id="sP" min="0" max="270" step="90" value="0"></div>
+</div>
+</div>
+</div></section>
+<main class="wrap">
+<nav class="toc" aria-label="Vsebina"><a href="#signal">Signal</a><a href="#ad">Analogno/digitalno</a><a href="#modulacija">Modulacija</a><a href="#pasovna">Pasovna širina</a><a href="#mediji">Mediji</a><a href="#prenos">Prenos signala</a><a href="#nyquist">Digitalizacija</a><a href="#kanal">Prenosni kanal</a><a href="#kviz">Kviz</a></nav>
+
+<h2 id="signal">Signal</h2>
+<div class="cols">
+<div>
+<p><b>Fizika:</b> periodično spreminjanje fizikalne količine. <b>Teorija informacij:</b> nosilec podatkov, sporočilo je kodirano s spreminjanjem stanj signala. <b>Matematika:</b> funkcija časa f(t), čas in vrednosti sta lahko zvezna ali diskretna.</p>
+<p><b>Pasovna širina</b> kompozitnega signala = najvišja − najnižja frekvenca v signalu.</p>
+</div>
+<div class="panel">
+<p><span class="key">Amplituda A</span> največji odmik od ničelne lege.</p>
+<p><span class="key">Frekvenca f</span> število nihajev v sekundi [Hz].</p>
+<p><span class="key">Faza φ</span> časovni zamik: 0° začne pri 0 in narašča, 90° pri maksimumu, 180° pri 0 in pada, 270° pri minimumu. <i>Preveri z drsnikom zgoraj.</i></p>
+</div>
+</div>
+
+<h2 id="ad">Analogno in digitalno</h2>
+<table class="stack"><thead><tr><th></th><th>Analogni signal</th><th>Digitalni signal</th></tr></thead><tbody>
+<tr><td>Vrednosti</td><td>zvezne, teoretično neskončna ločljivost</td><td>diskretne (0 V / 5 V, svetloba je/ni); več nivojev = več bitov</td></tr>
+<tr><td>Čas</td><td>zvezen</td><td>diskreten</td></tr>
+<tr><td>Oblika</td><td>npr. sinus</td><td>pravokotna, zaporedje pulzov</td></tr>
+<tr><td>Težave</td><td>šum in popačenje</td><td>omejena ločljivost, potrebna A/D in D/A pretvornika</td></tr>
+<tr><td>Primer</td><td>analogni termometer, mikrofon</td><td>Ethernet</td></tr>
+</tbody></table>
+<p>Digitalni signal je lažje reproducirati in regenerirati.</p>
+
+<h2 id="modulacija">Modulacija</h2>
+<p>Modulacija omogoča prenos digitalnih podatkov po analognem kanalu: lastnosti <b>nosilnega signala</b> (carrier, običajno sinus) spreminjamo glede na <b>modulacijski signal</b>, ki nosi podatke. Nosilna frekvenca mora biti višja od frekvenc modulacijskega signala. Modulator je v oddajniku, demodulator v sprejemniku; oboje skupaj je <b>modem</b>.</p>
+<div class="tool">
+<div class="tag">Interaktivno</div><h3>Isti biti, tri modulacije</h3>
+<div class="row"><div><label for="modBits">Biti (do 16)</label><input id="modBits" value="1011001" class="bits"></div></div>
+<canvas id="mod" style="margin-top:12px" aria-label="Izris modulacij ASK, FSK in PSK"></canvas>
+<p class="muted" style="margin-top:8px">ASK: glasno = 1, tiho = 0. FSK: visoka frekvenca = 1, nizka = 0. PSK: fazni skok za 180° pri 1.</p>
+</div>
+<table class="stack"><thead><tr><th>Vrsta</th><th>Kaj spreminjamo</th><th>Primer</th><th>Lastnosti</th></tr></thead><tbody>
+<tr><td>ASK</td><td>amplitudo</td><td>tih pisk = 0, glasen = 1; OOK: laser sveti = 1</td><td>preprosta, občutljiva na šum</td></tr>
+<tr><td>FSK</td><td>frekvenco</td><td>nizek pisk f₁ = 0, visok f₂ = 1</td><td>odporna na amplitudne motnje, manjša spektralna učinkovitost</td></tr>
+<tr><td>PSK</td><td>fazo</td><td>0° = 0, 180° = 1</td><td>odporna na šum, frekvenčno razlitje zahteva več pasovne širine</td></tr>
+<tr><td>QAM</td><td>amplitudo + fazo</td><td>več amplitud × 4 faze</td><td>en simbol nosi več bitov</td></tr>
+</tbody></table>
+<p><b>B-ASK:</b> dve amplitudi. <b>M-ASK:</b> več amplitud, vsaka predstavlja več bitov. Pri PSK večji in hitrejši fazni skoki širijo spekter; manjše odklone pa šum lažje zabriše.</p>
+
+<h2 id="pasovna">Pasovna širina modulacije</h2>
+<div class="cols">
+<div class="tool">
+<div class="tag">Kalkulator</div><h3>AM</h3>
+<div class="formula">B = 2 · f<sub>m</sub></div>
+<p>Nastaneta stranska pasova pri f<sub>c</sub> − f<sub>m</sub> in f<sub>c</sub> + f<sub>m</sub>.</p>
+<div class="row"><div><label for="amFc">f<sub>c</sub> [kHz]</label><input id="amFc" type="number" value="100"></div><div><label for="amFm">f<sub>m</sub> [kHz]</label><input id="amFm" type="number" value="5"></div><div style="flex:0 0 auto"><button id="amBtn">Izračunaj</button></div></div>
+<div class="out" id="amOut"></div>
+</div>
+<div class="tool">
+<div class="tag">Kalkulator</div><h3>FM: Carsonovo pravilo</h3>
+<div class="formula">B = 2 · (Δf + f<sub>m</sub>)</div>
+<p>Δf je frekvenčni odklon (največji odmik od nosilne), f<sub>m</sub> najvišja frekvenca modulacijskega signala. FM ima teoretično neskončno komponent pri f<sub>c</sub> ± n·f<sub>m</sub>; prenesemo tiste z ~98 % moči.</p>
+<div class="row"><div><label for="carDf">Δf [kHz]</label><input id="carDf" type="number" value="75"></div><div><label for="carFm">f<sub>m</sub> [kHz]</label><input id="carFm" type="number" value="15"></div><div style="flex:0 0 auto"><button id="carBtn">Izračunaj</button></div></div>
+<div class="out" id="carOut"></div>
+</div>
+</div>
+<p>Primer komponent FM: f<sub>c</sub> = 100 MHz, f<sub>m</sub> = 10 kHz → 100,01 MHz, 100,02 MHz, 100,03 MHz … in simetrično pod nosilno.</p>
+
+<h2 id="mediji">Prenosni mediji in naprave</h2>
+<table class="stack"><thead><tr><th>Medij</th><th>Sestava</th><th>Hitrost</th><th>Razdalja</th><th>+</th><th>−</th></tr></thead><tbody>
+<tr><td>Zvita parica (UTP/STP)</td><td>prepleteni bakreni žici; Ethernet 4 pari</td><td>do 10 Gb/s (cat6a/7a), do 40 Gb/s</td><td>~100 m</td><td>poceni, tanka, upogljiva</td><td>motnje, prisluškovanje</td></tr>
+<tr><td>Koaksialni kabel</td><td>vodnik, dielektrik, folija, oklop, ovoj</td><td>do 2 Gb/s; twinax (DAC) do 200 Gb/s na kratko</td><td></td><td>odporen na motnje</td><td>okoren</td></tr>
+<tr><td>Optični kabel</td><td>stekleno jedro, ovoj s popolnim odbojem, zaščita</td><td>100 Gb/s do 1 Tb/s+</td><td>do 100 km brez ojačanja</td><td>hiter, težko prisluškovanje</td><td>mehansko občutljiv, zahtevno spajanje</td></tr>
+</tbody></table>
+<div class="cols">
+<div>
+<p><b>Zvita parica:</b> prepletanje zmanjša presluh in interferenco. <b>WDM:</b> več signalov po enem vlaknu z različnimi valovnimi dolžinami (barvami).</p>
+<p><b>Brezžično</b> je vse EM valovanje, razlika je v frekvenci in moči. Radijski valovi (WLAN, Bluetooth, GSM), mikrovalovi (usmerjene povezave), infrardeča (vidna linija, daljinec), sateliti (velike razdalje, večja zakasnitev).</p>
+</div>
+<div class="panel">
+<b>Naprave fizičnega sloja</b>
+<p>Mediji in konektorji, antene · obnavljanje signala: ojačevalniki, repetitorji, razdelilniki (hub) · oddajniki, sprejemniki, transceiverji, omrežni vmesniki, modemi.</p>
+<p><b>Sneakernet:</b> fizičen prenos nosilcev (npr. kombi diskov). Ogromno podatkov, ogromna zakasnitev.</p>
+</div>
+</div>
+<div class="fact" data-facts="fiz"></div>
+
+<h2 id="prenos">Prenos signala</h2>
+<table class="stack"><thead><tr><th>Podatki \ signal</th><th>Analogni signal</th><th>Digitalni signal</th></tr></thead><tbody>
+<tr><td>Analogni podatki (govor)</td><td>klasična telefonska povezava</td><td>digitalizacija: digitalna telefonija, ISDN, VoIP</td></tr>
+<tr><td>Digitalni podatki</td><td>modulacija: telefonski in kabelski modemi</td><td>neposreden prenos (kodiranje bitov), Ethernet</td></tr>
+</tbody></table>
+<div class="cols3">
+<div class="panel"><b>Slabljenje</b><p>Moč signala z razdaljo upada.</p></div>
+<div class="panel"><b>Popačenje</b><p>Medij nekatere frekvence izgubi ali jih prenaša različno hitro.</p></div>
+<div class="panel"><b>Šum</b><p>Vpliv okolice: termični šum (gibanje elektronov), presluh (sosednji vodniki).</p></div>
+</div>
+
+<h2 id="nyquist">Digitalizacija in Nyquistov izrek</h2>
+<p>A/D pretvorba je izgubna: <b>vzorčenje</b> (merjenje v rednih presledkih) → <b>kvantizacija</b> (zaokroževanje na najbližjo raven, 8 bitov = 256 ravni) → <b>kodiranje</b> v binarna števila.</p>
+<div class="formula">f<sub>vz</sub> ≥ 2 · f<sub>max</sub></div>
+<div class="tool">
+<div class="tag">Interaktivno</div><h3>Kaj se zgodi, če vzorčimo prepočasi?</h3>
+<canvas id="samp" aria-label="Vzorčenje signala"></canvas>
+<div class="row" style="margin-top:10px">
+<div><label for="spF">Frekvenca signala = <span id="spFv"></span> Hz</label><input type="range" id="spF" min="1" max="10" value="3"></div>
+<div><label for="spFs">Frekvenca vzorčenja = <span id="spFsv"></span> Hz</label><input type="range" id="spFs" min="2" max="40" value="20"></div>
+</div>
+<div id="spOut"></div>
+<p class="muted" style="margin-top:8px">Siva krivulja je izvirni signal, rdeče so vzorci in to, kar iz njih »vidi« sprejemnik. Zmanjšaj vzorčenje pod 2 · f.</p>
+</div>
+<div class="cols">
+<div class="tool"><div class="tag">Kalkulator</div><h3>Vzorčenje in bitna hitrost</h3>
+<div class="row"><div><label for="nyF">f<sub>max</sub> [Hz]</label><input id="nyF" type="number" value="4000"></div><div><label for="nyB">bitov na vzorec</label><input id="nyB" type="number" value="8"></div><div style="flex:0 0 auto"><button id="nyBtn">Izračunaj</button></div></div><div class="out" id="nyOut"></div>
+<p class="muted" style="margin-top:8px">Telefon (PCM): govor 300–3400 Hz, zaokroženo 4000 Hz → 8 kHz, 8 bitov.</p></div>
+<div class="tool"><div class="tag">Kalkulator</div><h3>Učinkovitost asinhronega prenosa</h3>
+<div class="row"><div><label for="asD">podatkovni biti</label><input id="asD" type="number" value="8"></div><div><label for="asP">paritetni</label><input id="asP" type="number" value="1"></div><div><label for="asS">končni</label><input id="asS" type="number" value="2"></div><div style="flex:0 0 auto"><button id="asBtn">Izračunaj</button></div></div><div class="out" id="asOut"></div></div>
+</div>
+
+<h2 id="kanal">Prenosni kanal</h2>
+<p>Kanal je logični model povezave po mediju. Analogija: <b>medij</b> je avtocesta MB–LJ, <b>kanal</b> je opis ceste (širina, omejitve, koliko avtov hkrati). Zanima nas kapaciteta v bit/s. <b>Multipleksiranje</b> pošlje več kanalov po enem mediju (FDM, pri optiki WDM); sprejemnik jih pri FDM loči s Fourierjevo transformacijo.</p>
+<table class="stack"><thead><tr><th>Lastnost</th><th>Vrste</th></tr></thead><tbody>
+<tr><td>Št. priključkov</td><td><b>dvotočkovni</b> (SLIP, PPP, HDLC) · <b>skupni</b> (več postaj, trki; Ethernet, WiFi)</td></tr>
+<tr><td>Smernost</td><td><b>simplex</b> (TV, radio, GPS) · <b>half duplex</b> (voki-toki) · <b>full duplex</b> (telefon, Ethernet po UTP, LTE)</td></tr>
+<tr><td>Lokacija</td><td>lokalni (računalnik ↔ vozlišče) · omrežni (vozlišče ↔ vozlišče)</td></tr>
+<tr><td>Zaporednost</td><td>serijski (bit za bitom) · paralelni (redko)</td></tr>
+<tr><td>Sinhronizacija</td><td>asinhroni · sinhroni</td></tr>
+</tbody></table>
+<div class="cols">
+<div class="tool steps"><div class="tag">Korak za korakom</div><h3>Asinhroni prenos enega bajta</h3><ol>
+<li>Linija miruje na 1 (111111…)</li><li>Oddajnik pošlje začetni bit 0</li><li>Sprejemnik prebere 8 podatkovnih bitov</li><li>Preveri paritetni bit</li><li>Preveri 2 končna bita (11)</li><li>Čaka na nov začetni bit</li></ol></div>
+<div><p><b>Asinhroni:</b> sinhronizacija ob vsakem bajtu z začetnim in končnim bitom; manj učinkovito (1 + 8 + 1 + 2 → 8/12 = 67 %).</p><p><b>Sinhroni:</b> ura oddajnika in sprejemnika je usklajena, podatki tečejo brez start/stop bitov do konca paketa. Boljše za večje količine podatkov.</p></div>
+</div>
+
+<div id="kviz" class="quiz" data-quiz="fiz" data-title="Kviz: fizična plast"></div>
+<h2>Kartice za ponavljanje</h2>
+<div data-cards="fiz"></div>
+</main>
+<footer><div class="wrap">Interaktivni zapiski za predmet Računalniške komunikacije. Narejeno iz zapiskov predavanj; pri izpitu velja to, kar je povedano na predavanjih in vajah.</div></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

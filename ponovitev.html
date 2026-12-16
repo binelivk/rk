@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ponovitev · RK</title>
+<meta name="claude:search" content="Stran za ponavljanje pred kolokvijem iz Računalniških komunikacij: generator računskih nalog (CRC, bitno vrivanje, pariteta, podomrežja, Hamming, Carson, fragmentacija) s preverjanjem odgovorov, kartice za učenje pojmov iz vseh poglavij in mešani kviz.">
+<meta name="description" content="Stran za ponavljanje pred kolokvijem iz Računalniških komunikacij: generator računskih nalog (CRC, bitno vrivanje, pariteta, podomrežja, Hamming, Carson, fragmentacija) s preverjanjem odgovorov, kartice za učenje pojmov iz vseh poglavij in mešani kviz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="index.html" aria-label="Domov">RK</a><nav class="nav" aria-label="Poglavja"><a href="index.html">Domov</a><a href="uvod.html">1 · Uvod in OSI</a><a href="fizicna.html">2 · Fizična plast</a><a href="povezavna.html">3 · Povezavna plast</a><a href="omrezna.html">4 · Omrežna plast</a><a href="ponovitev.html" aria-current="page">Ponovitev</a></nav></div></header>
+<section class="hero"><div class="wrap grid">
+<div><span class="kicker">Ponovitev</span><h1>Vadi, dokler ne gre samo od sebe</h1><p class="lead">Računske naloge se generirajo na novo ob vsakem kliku, tako da jih ne moreš znati na pamet. Spodaj so še kartice s pojmi in mešani kviz iz vseh poglavij.</p>
+<p><a href="#kartice" style="color:#fff">Kartice</a> · <a href="#kviz" style="color:#fff">Mešani kviz</a> · <a href="#formule" style="color:#fff">Formule na enem mestu</a></p></div>
+<div style="background:var(--card);color:var(--ink);padding:16px;border-radius:12px"><div class="tag" style="font-size:13px;font-weight:600;color:var(--slate)">Generator nalog</div><div id="gen"></div></div>
+</div></section>
+<main class="wrap">
+<h2 id="kartice">Kartice s pojmi</h2>
+<p>Klikni kartico (ali pritisni preslednico), da jo obrneš. »Znam« jo odstrani iz kupčka, »Še ne znam« jo pusti za kasneje.</p>
+<div data-cards="all"></div>
+
+<div id="kviz" class="quiz" data-quiz="all" data-size="20" data-title="Mešani kviz: 20 naključnih vprašanj"></div>
+
+<h2 id="formule">Formule in številke na enem mestu</h2>
+<table class="stack"><thead><tr><th>Kaj</th><th>Formula ali vrednost</th><th>Poglavje</th></tr></thead><tbody>
+<tr><td>Nyquist</td><td>f<sub>vz</sub> ≥ 2 · f<sub>max</sub></td><td><a href="fizicna.html#nyquist">Fizična</a></td></tr>
+<tr><td>Bitna hitrost PCM</td><td>f<sub>vz</sub> · bitov na vzorec (8000 · 8 = 64 kb/s)</td><td><a href="fizicna.html#nyquist">Fizična</a></td></tr>
+<tr><td>AM pasovna širina</td><td>B = 2 · f<sub>m</sub></td><td><a href="fizicna.html#pasovna">Fizična</a></td></tr>
+<tr><td>Carson (FM)</td><td>B = 2 · (Δf + f<sub>m</sub>)</td><td><a href="fizicna.html#pasovna">Fizična</a></td></tr>
+<tr><td>Kvantizacija</td><td>n bitov → 2ⁿ ravni</td><td><a href="fizicna.html#nyquist">Fizična</a></td></tr>
+<tr><td>Bitno vrivanje</td><td>po 5 enicah vrini 0; zastavica 01111110</td><td><a href="povezavna.html#vrivanje">Povezavna</a></td></tr>
+<tr><td>Hamming</td><td>paritetni biti na mestih 1, 2, 4, 8 …</td><td><a href="povezavna.html#hamming">Povezavna</a></td></tr>
+<tr><td>CRC</td><td>dodaj n ničel, deli z XOR, ostanek ima n bitov</td><td><a href="povezavna.html#crc">Povezavna</a></td></tr>
+<tr><td>ALOHA</td><td>čista ≈ 18 %, razsekana ≈ 37 %</td><td><a href="povezavna.html#dostop">Povezavna</a></td></tr>
+<tr><td>Število naprav</td><td>2<sup>32 − n</sup> − 2</td><td><a href="omrezna.html#ipv4">Omrežna</a></td></tr>
+<tr><td>Omrežje / broadcast</td><td>naslov AND maska / same enice v delu naprave</td><td><a href="omrezna.html#ipv4">Omrežna</a></td></tr>
+<tr><td>Fragment offset</td><td>zamik podatkov / 8; MTU 1500 → 1480 B podatkov → offset 185</td><td><a href="omrezna.html#fragmentacija">Omrežna</a></td></tr>
+<tr><td>Bellman-Ford</td><td>D<sub>x</sub>(y) = min<sub>v</sub> { C(x,v) + D<sub>v</sub>(y) }</td><td><a href="omrezna.html#algoritmi">Omrežna</a></td></tr>
+</tbody></table>
+<div class="fact" data-facts="all"></div>
+</main>
+<footer><div class="wrap">Interaktivni zapiski za predmet Računalniške komunikacije. Narejeno iz zapiskov predavanj; pri izpitu velja to, kar je povedano na predavanjih in vajah.</div></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

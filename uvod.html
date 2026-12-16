@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1 · Uvod in ISO/OSI · RK</title>
+<meta name="claude:search" content="Prvo poglavje interaktivnih zapiskov Računalniške komunikacije: zgodovina telekomunikacij, osnovni pojmi, dostopovna omrežja (DSL, optika, mobilno), topologije, protokoli, servisi in referenčni model ISO/OSI z animacijo enkapsulacije ter kvizom.">
+<meta name="description" content="Prvo poglavje interaktivnih zapiskov Računalniške komunikacije: zgodovina telekomunikacij, osnovni pojmi, dostopovna omrežja (DSL, optika, mobilno), topologije, protokoli, servisi in referenčni model ISO/OSI z animacijo enkapsulacije ter kvizom.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="index.html" aria-label="Domov">RK</a><nav class="nav" aria-label="Poglavja"><a href="index.html">Domov</a><a href="uvod.html" aria-current="page">1 · Uvod in OSI</a><a href="fizicna.html">2 · Fizična plast</a><a href="povezavna.html">3 · Povezavna plast</a><a href="omrezna.html">4 · Omrežna plast</a><a href="ponovitev.html">Ponovitev</a></nav></div></header>
+<section class="hero"><div class="wrap grid">
+<div><span class="kicker">Poglavje 1</span><h1>Uvod in model ISO/OSI</h1><p class="lead">Kaj sploh je komunikacija, kako smo prišli od dimnih signalov do optike in zakaj omrežje razrežemo na sedem plasti.</p></div>
+<div class="steps" style="color:var(--ink);background:var(--card);padding:16px;border-radius:12px">
+<div class="encap" aria-hidden="true"></div>
+<ol>
+<li><b>Aplikacija</b> pripravi sporočilo: <code>GET /index.html</code></li>
+<li><b>Transportna</b> doda glavo z vrati (npr. 443) → <b>segment</b></li>
+<li><b>Omrežna</b> doda IP glavo z izvornim in ciljnim IP → <b>datagram</b></li>
+<li><b>Povezavna</b> doda glavo z MAC naslovoma in rep s CRC → <b>okvir</b></li>
+<li><b>Fizična</b> okvir pošlje kot signal: <code>0101100…</code> → <b>biti</b></li>
+</ol>
+</div>
+</div></section>
+<main class="wrap">
+<nav class="toc" aria-label="Vsebina"><a href="#zgodovina">Zgodovina</a><a href="#pojmi">Osnovni pojmi</a><a href="#omrezje">Omrežje</a><a href="#dostop">Dostopovna omrežja</a><a href="#topologije">Topologije</a><a href="#protokoli">Protokoli in sloji</a><a href="#osi">ISO/OSI</a><a href="#kviz">Kviz</a></nav>
+
+<h2 id="zgodovina">Kratka zgodovina telekomunikacij</h2>
+<p>Telekomunikacije so komunikacija na daljavo s pomočjo medija; računalniške komunikacije so njihova podmnožica. Moderne telekomunikacije uporabljajo električni ali optični prenos po žicah ali elektromagnetno valovanje po zraku. Podrsaj po časovnici:</p>
+<div class="timeline" tabindex="0" aria-label="Časovnica">
+<div class="ev"><div class="y">18. st.</div><b>Chappejev optični telegraf</b><p>Stolpi z ročicami, opazovanje z daljnogledom. Stotine km v nekaj minutah, a odvisen od vremena in svetlobe.</p></div>
+<div class="ev"><div class="y">19. st.</div><b>Heliograf</b><p>Ogledalo in sonce, Morsejeva koda. Hiter in cenejši od kablov, a potrebuje sonce in vidno linijo.</p></div>
+<div class="ev"><div class="y">19.–20. st.</div><b>Signalne zastavice</b><p>Položaj dveh zastavic je črka. Enostavno in brez opreme, a počasno.</p></div>
+<div class="ev"><div class="y">antika – 1. sv. v.</div><b>Poštni golobi</b><p>Golob se vrne v golobnjak, do 100 km/h. Zanesljivi, a omejena razdalja.</p></div>
+<div class="ev"><div class="y">1830</div><b>Telegraf</b><p>Digitalni prenos: električni impulzi po žici, Morsejeva koda. Prva globalna mreža, potrebni usposobljeni operaterji.</p></div>
+<div class="ev"><div class="y">1849</div><b>Teleprinter</b><p>Elektromehanski prenos znakov, 15 b/s, Baudotova koda s 5 biti.</p></div>
+<div class="ev"><div class="y">1890</div><b>Telefon (Bell)</b><p>Zvok ↔ električni signal, pas 500–2600 Hz. Sprva drag, potrebna žična infrastruktura.</p></div>
+<div class="ev"><div class="y">1920</div><b>Radio (Marconi)</b><p>Radijski valovi, enosmerno. Množični mediji, a motnje in šum.</p></div>
+<div class="ev"><div class="y">1930</div><b>Teleks, telefaks, TV</b><p>Teleks: besedilo s 5-bitno kodo. Faks: slika → podatki → moduliran zvok po telefonski liniji. TV: zvok in slika.</p></div>
+</div>
+<div class="fact" data-facts="uvod"></div>
+
+<h2 id="pojmi">Osnovni pojmi</h2>
+<div class="cols">
+<div>
+<p><b>Komunikacija</b> je prenos sporočila od oddajnika prek komunikacijskega kanala do prejemnika. Ista naprava je lahko oddajnik in prejemnik.</p>
+<p><b>Računalniške komunikacije</b> so izmenjava podatkov med digitalnimi napravami (strežnik, računalnik, usmerjevalnik, stikalo) prek omrežja.</p>
+<p><b>Komunikacijski protokol</b> je skupek pravil, ki določajo <b>obliko</b> (format sporočila, npr. POŠILJATELJ | VSEBINA) in <b>način</b> komunikacije (zaporedje sporočil, kdaj in kako se prejemnik odzove, kaj če odgovora ni).</p>
+<p><b>Nivoji abstrakcije:</b> prenos bitov → prenos okvirjev (podatki + kontrolni biti) → prenos podatkov (aplikacija) → prenos sporočil (človek).</p>
+</div>
+<div class="panel">
+<h3 style="margin-top:0">Komu je sporočilo namenjeno?</h3>
+<p><span class="key">Unicast</span> en oddajnik, en prejemnik.</p>
+<p><span class="key">Broadcast</span> en oddajnik, prejemniki so vse naprave v omrežju.</p>
+<p><span class="key">Multicast</span> en oddajnik, prejemniki so izbrana podmnožica naprav.</p>
+<h3>Zakaj sploh omrežja?</h3>
+<p>Komunikacija med uporabniki, skupna raba drage opreme, podatkov in programov, boljše razmerje cena/zmogljivost (porazdeljeni sistemi), večja zanesljivost in razpoložljivost.</p>
+</div>
+</div>
+
+<h2 id="omrezje">Računalniško omrežje</h2>
+<div class="cols">
+<div><h3 style="margin-top:0">Fizična topologija</h3><p>Otipljiva infrastruktura: naprave (usmerjevalniki, stikala, antene, dostopne točke) in povezave (baker, optika, EM valovi). Primer: računalnik → stikalo → (baker) usmerjevalnik → (optika) modem.</p></div>
+<div><h3 style="margin-top:0">Logična topologija</h3><p>Kdo s kom komunicira in po kateri logični poti, ne glede na kable. Primer: brskalnik se poveže s strežnikom YouTuba.</p></div>
+</div>
+<div class="cols3">
+<div class="panel"><b>Končni sistemi</b><p>Izvor ali ponor podatkov: računalniki, telefoni, senzorji. Vloga: strežnik, odjemalec ali oboje (P2P).</p></div>
+<div class="panel"><b>Rob / dostopovno omrežje</b><p>Povezuje končne sisteme z omrežjem ponudnika.</p></div>
+<div class="panel"><b>Jedro (hrbtenica)</b><p>Zmogljivo, vedno prižgano omrežje usmerjevalnikov, ki samo prenaša podatke. ARNES (SLO), GÉANT (EU).</p></div>
+</div>
+
+<h2 id="dostop">Dostopovna omrežja</h2>
+<table class="stack"><thead><tr><th>Tehnologija</th><th>Ključne lastnosti</th></tr></thead><tbody>
+<tr><td>Klicni dostop (modem)</td><td>po telefonski liniji, največ 56 kb/s, zasede linijo; zastarelo</td></tr>
+<tr><td>DSL</td><td>obstoječa bakrena parica; telefon 0–4 kHz, podatki na višjih frekvencah</td></tr>
+<tr><td>Kabelski dostop</td><td>kabelsko TV omrežje, več odjemalcev deli isto povezavo, asimetrično</td></tr>
+<tr><td>Optika (FTTx)</td><td>optika do H (home), B (building), N (neighborhood), C (curb), Cab (cabinet); npr. 1/1 Gb/s</td></tr>
+<tr><td>Lokalno omrežje</td><td>Ethernet (IEEE 802.3), WiFi (IEEE 802.11 b/g/n/ac/ax/be)</td></tr>
+<tr><td>Mobilno omrežje</td><td>celice z baznimi postajami; 2G (GSM, GPRS, EDGE), 3G (UMTS, HSPA+), 4G (LTE), 5G</td></tr>
+<tr><td>WiMAX</td><td>brezžični širokopasovni dostop na več km; fiksni do 1 Gb/s, mobilni do 40 Mb/s</td></tr>
+</tbody></table>
+<div class="cols">
+<div>
+<h3>ADSL ali VDSL?</h3>
+<table class="stack"><thead><tr><th></th><th>ADSL</th><th>VDSL</th></tr></thead><tbody>
+<tr><td>Hitrost</td><td>~8 ↓ / 1 ↑ Mb/s (ADSL2+ 24 ↓)</td><td>50–100 ↓ / 10–50 ↑ Mb/s</td></tr>
+<tr><td>Razdalja</td><td>3–5 km</td><td>~300–500 m (max ~1 km)</td></tr>
+<tr><td>Pas</td><td>do ~1 MHz</td><td>do ~30 MHz</td></tr>
+<tr><td>Simetrija</td><td>asimetričen</td><td>asim. ali skoraj sim.</td></tr>
+</tbody></table>
+</div>
+<div>
+<h3>Naprave</h3>
+<p><b>DSL:</b> DSL modem (modulira podatke v signal po parici), <b>razdelilec</b> (loči nizke govorne in visoke podatkovne frekvence), <b>DSLAM</b> (multiplekser pri ponudniku).</p>
+<p><b>Optika:</b> <b>OLT</b> pri ponudniku, <b>ONT</b> optični modem pri uporabniku, <b>ONU</b> izven doma deli povezavo več uporabnikom. Pasivni splitter le razdeli signal, aktivni ga ojača (potrebuje elektriko).</p>
+<p><b>Mobilno:</b> več celic je boljše od enega močnega oddajnika, ker so telefoni bližje bazni postaji.</p>
+</div>
+</div>
+
+<h2 id="topologije">Topologije in vrste omrežij</h2>
+<p>Povezave <b>točka-točka</b> (obroč, zvezda, poln graf, veriga, drevo, hibrid) ali <b>vodilo</b> (en skupni kanal). Pri skupnem kanalu je treba deliti pasovno širino: frekvenčni ali časovni multipleks, statično ali dinamično.</p>
+<div class="cols">
+<div class="panel"><b>Povezavna omrežja</b><p>1. vzpostavitev, 2. prenos, 3. prekinitev. V tihih obdobjih je povezava neizkoriščena. Primer: klasično telefonsko omrežje.</p></div>
+<div class="panel"><b>Paketna omrežja</b><p>Podatki potujejo v paketih, ki si delijo povezave; zakasnitve so manj predvidljive. Primer: pošta.</p></div>
+</div>
+<p style="margin-top:14px"><b>Porazdeljene aplikacije</b> tečejo hkrati v več vozliščih in delujejo kot ena (Gmail, MMORPG, torrent). Prednosti: porazdelitev moči in podatkov, zanesljivost. Slabosti: kompleksnost, potreben dostop do omrežja.</p>
+<p><b>Razvoj storitev:</b> podatkovne (pomembna pravilnost) → interaktivne (splet; majhna zakasnitev) → realni čas (telefon, TV; brez zakasnitve).</p>
+
+<h2 id="protokoli">Protokoli in slojevitost</h2>
+<p>Protokol je formalna definicija formata sporočil, stanj, dogodkov in vedenja udeležencev. Povezavni protokoli imajo tri faze: vzpostavitev, prenos, zaključek. Ker je vse skupaj preveč zapleteno, protokole razdelimo v <b>sloje</b>; med sosednjima slojema je vmesnik, nabor slojev in protokolov je <b>arhitektura omrežja</b>.</p>
+<div class="cols">
+<div>
+<p><b>Osebek</b> (entity) je aktivni element sloja. Osebka istega sloja na različnih sistemih sta <b>istoležna</b>; komunicirata po protokolu in si izmenjujeta <b>PDU</b>. Primer: Chrome ↔ Apache prek HTTP.</p>
+<p><b>Servis:</b> sloj n (ponudnik) nudi servis sloju n+1 (uporabnik) prek <b>SAP</b>. <span class="key">Protokol povezuje istoležna osebka, servis povezuje sosednja sloja.</span> Protokol uporabniku servisa ni viden.</p>
+<p><b>Kakovost servisa:</b> zanesljivost (FEC, potrjevanje in ponovitev, dopustne napake) in zakasnitev.</p>
+</div>
+<div class="panel">
+<h3 style="margin-top:0">Servisni primitivi</h3>
+<table><tbody>
+<tr><td><b>Request</b></td><td>višji sloj zahteva storitev</td></tr>
+<tr><td><b>Indication</b></td><td>nižji sloj obvesti višjega o dogodku</td></tr>
+<tr><td><b>Response</b></td><td>višji sloj se odzove na dogodek</td></tr>
+<tr><td><b>Confirm</b></td><td>potrditev, da je storitev izvedena</td></tr>
+</tbody></table>
+</div>
+</div>
+
+<h2 id="osi">Referenčni model ISO/OSI</h2>
+<p>Nastal zaradi heterogenosti opreme (Zimmerman, 1980). Načela: nov sloj tam, kjer je nov nivo abstrakcije; vsak sloj ima točno določeno funkcijo; čim manj informacij čez vmesnike; ne preveč in ne premalo slojev.</p>
+<table class="stack"><thead><tr><th>#</th><th>Plast</th><th>Glavna naloga</th></tr></thead><tbody>
+<tr><td>7</td><td>Aplikacijska</td><td>storitve in protokoli za aplikacije (HTTP, SMTP, DNS)</td></tr>
+<tr><td>6</td><td>Predstavitvena</td><td>pretvorbe (ASCII/UTF-8, tanki/debeli konec), kompresija, šifriranje</td></tr>
+<tr><td>5</td><td>Sejna</td><td>vzpostavitev, upravljanje in zaključek sej</td></tr>
+<tr><td>4</td><td>Transportna</td><td>proces–proces, porti (80, 443, 53), multipleksiranje, segmentacija, TCP/UDP</td></tr>
+<tr><td>3</td><td>Omrežna</td><td>IP naslovi, datagram, usmerjanje in posredovanje, best effort</td></tr>
+<tr><td>2</td><td>Povezavna</td><td>okvirji, zaznavanje napak, dostop do medija, nadzor pretoka</td></tr>
+<tr><td>1</td><td>Fizična</td><td>prenos bitov: napetosti, frekvence, modulacija, mediji, konektorji (RJ45)</td></tr>
+</tbody></table>
+<div class="fact"><b>Mnemotehnika</b>Od 7 do 1: <b>A</b>plikacijska, <b>P</b>redstavitvena, <b>S</b>ejna, <b>T</b>ransportna, <b>O</b>mrežna, <b>P</b>ovezavna, <b>F</b>izična. Angleško od 1 do 7: »<i>Please Do Not Throw Sausage Pizza Away</i>«.</div>
+<p><b>Usmerjanje</b> določi poti do ciljnega omrežja, <b>posredovanje</b> pa paket glede na ciljni IP in tabelo pošlje na pravi izhodni vmesnik. Fizikalne lastnosti medija: frekvenčna širina, impedanca, zakasnitev, dušenje, motnje; pri konektorjih se lahko izgubi veliko signala.</p>
+
+<div id="kviz" class="quiz" data-quiz="uvod" data-title="Kviz: uvod in ISO/OSI"></div>
+<h2>Kartice za ponavljanje</h2>
+<div data-cards="uvod"></div>
+</main>
+<footer><div class="wrap">Interaktivni zapiski za predmet Računalniške komunikacije. Narejeno iz zapiskov predavanj; pri izpitu velja to, kar je povedano na predavanjih in vajah.</div></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

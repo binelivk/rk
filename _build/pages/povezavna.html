@@ -1,0 +1,143 @@
+3 · Povezavna plast · RK|Tretje poglavje interaktivnih zapiskov Računalniške komunikacije: okvirji, znakovno in bitno vrivanje, pariteta, kontrolna vsota, Hammingova koda in CRC s kalkulatorji po korakih, dostop do skupnega medija (TDMA, ALOHA, CSMA/CD, CSMA/CA), PPP, Ethernet, WiFi, ARP in simulator stikala ter kviz.
+<section class="hero"><div class="wrap grid">
+<div><span class="kicker">Poglavje 3</span><h1>Povezavna plast</h1><p class="lead">Zanesljiv kanal med dvema sosednjima vozliščema. Osnovna enota je <b>okvir</b>: glava + podatki + rep s kodo za zaznavanje napak.</p>
+<p style="color:#d7e7ef">Naloge: enkapsulacija datagramov, zanesljiv prenos med sosedoma, dostop do skupnega medija, nadzor pretoka, zaznavanje in popravljanje napak, smer prenosa.</p></div>
+<div style="background:var(--card);color:var(--ink);padding:16px;border-radius:12px">
+<div class="tag" style="font-size:13px;font-weight:600;color:var(--slate)">Kalkulator po korakih</div>
+<h3 style="margin-top:4px">CRC</h3>
+<div class="row"><div><label for="crcD">Podatek</label><input id="crcD" class="bits" value="01010010"></div><div><label for="crcG">Generator</label><input id="crcG" class="bits" value="10101"></div><div style="flex:0 0 auto"><button id="crcBtn" class="red">Izračunaj</button></div></div>
+<div class="out" id="crcOut" style="max-height:340px;overflow:auto"></div>
+</div>
+</div></section>
+<main class="wrap">
+<nav class="toc" aria-label="Vsebina"><a href="#okvir">Okvir</a><a href="#vrivanje">Vrivanje</a><a href="#napake">Napake</a><a href="#hamming">Hamming</a><a href="#crc">CRC</a><a href="#dostop">Dostop do medija</a><a href="#ppp">SLIP in PPP</a><a href="#ethernet">Ethernet</a><a href="#wifi">WiFi</a><a href="#arp">MAC in ARP</a><a href="#stikalo">Stikalo</a><a href="#kviz">Kviz</a></nav>
+
+<h2 id="okvir">Okvir in enkapsulacija</h2>
+<div class="cols">
+<div><p><b>Vozlišče</b> je naprava, ki pošilja in sprejema (računalnik, usmerjevalnik, tiskalnik). <b>Povezava</b> je pot med sosednjima vozliščema; vozlišči sta <b>sosednji</b>, če ju neposredno povezuje kanal.</p>
+<p><b>Oddajnik</b> datagram omrežne plasti zapre v okvir, zaznava trke in nadzoruje pretok. <b>Sprejemnik</b> okvir odpre, preveri napake in nadzoruje pretok. Sestava okvirja je odvisna od protokola (Ethernet, WiFi, PPP).</p></div>
+<div><h3 style="margin-top:0">Kje se okvir začne in konča?</h3>
+<table class="stack"><thead><tr><th>Način</th><th>Kako</th><th>Težava</th></tr></thead><tbody>
+<tr><td>Časovni razdelki</td><td>vsak okvir v svojem razdelku</td><td>potrebna sinhronizacija</td></tr>
+<tr><td>Štetje znakov</td><td>v glavi je dolžina</td><td>napaka v dolžini pokvari vse naslednje okvirje</td></tr>
+<tr><td>Posebni znaki (BSC)</td><td>DLE STX … DLE ETX</td><td>večja režija</td></tr>
+<tr><td>Zaporedje bitov</td><td>zastavica 01111110</td><td></td></tr>
+</tbody></table></div>
+</div>
+
+<h2 id="vrivanje">Znakovno in bitno vrivanje</h2>
+<div class="cols">
+<div class="tool"><div class="tag">Kalkulator</div><h3>Znakovno vrivanje</h3>
+<p>DLE = 00010000, STX = 00000010, ETX = 00000011. Vsak DLE v podatkih se podvoji, zato sprejemnik STX za enim DLE prepozna kot začetek, za dvojnim pa kot podatek.</p>
+<div class="row"><div><label for="bsIn">Podatki (znaki, ločeni s presledki)</label><input id="bsIn" value="A DLE STX DLE DLE DLE ETX"></div><div style="flex:0 0 auto"><button id="bsBtn">Vrini</button></div></div><div class="out" id="bsOut"></div></div>
+<div class="tool"><div class="tag">Kalkulator</div><h3>Bitno vrivanje</h3>
+<p>Po vsakih 5 zaporednih enicah oddajnik vrine 0. Sprejemnik jo odstrani; če sledi šesta enica, gre za zastavico.</p>
+<div class="row"><div><label for="btIn">Biti</label><input id="btIn" class="bits" value="101111101011111110"></div><div style="flex:0 0 auto"><button id="btBtn">Vrini</button></div></div><div class="out" id="btOut"></div></div>
+</div>
+
+<h2 id="napake">Zaznavanje napak</h2>
+<p>Napake zaznamo tako, da dodamo kontrolne (redundantne) bite.</p>
+<div class="cols">
+<div class="tool"><div class="tag">Kalkulator</div><h3>Paritetni bit</h3>
+<p><b>Soda</b> pariteta: število enic skupaj s paritetnim bitom je sodo. <b>Liha:</b> skupaj liho. Zazna vsako liho število napak, sodega ne; ne popravlja.</p>
+<div class="row"><div><label for="parIn">Biti</label><input id="parIn" class="bits" value="10101101"></div><div style="flex:0 0 auto"><button id="parBtn">Izračunaj</button></div></div><div class="out" id="parOut"></div>
+<p style="margin-top:12px"><b>2D pariteta</b> doda paritetni bit vsaki vrstici in stolpcu tabele: popravi enojne napake (presečišče napačne vrstice in stolpca) in zazna dvojne.</p></div>
+<div class="tool"><div class="tag">Kalkulator</div><h3>Internetna kontrolna vsota</h3>
+<p>Uporabljajo jo IPv4, TCP in UDP. Seštej 16-bitne besede, prenos čez 16 bitov prištej nazaj (krožni prenos), invertiraj. Prejemnik sešteje vse skupaj s kontrolno vsoto in mora dobiti same enice.</p>
+<div class="row"><div><label for="csA">1. beseda</label><input id="csA" class="bits" value="1010000000000001"></div><div><label for="csB">2. beseda</label><input id="csB" class="bits" value="0111000000000010"></div><div style="flex:0 0 auto"><button id="csBtn">Izračunaj</button></div></div><div class="out" id="csOut"></div></div>
+</div>
+
+<h2 id="hamming">Hammingovo kodiranje</h2>
+<p>Popravi enojne napake. Paritetne bite vstavimo na mesta 1, 2, 4, 8 … Paritetni bit na mestu i: začnemo na mestu i, izmenično upoštevamo i bitov in i bitov izpustimo, preštejemo enice in bit nastavimo glede na sodo ali liho pariteto.</p>
+<div class="tool"><div class="tag">Kalkulator</div>
+<div class="row"><div><label for="hmIn">Podatkovni biti</label><input id="hmIn" class="bits" value="01100101"></div><div><label for="hmPar">Pariteta</label><select id="hmPar"><option value="odd">liha</option><option value="even">soda</option></select></div><div style="flex:0 0 auto"><button id="hmBtn">Zakodiraj</button></div></div><div class="out" id="hmOut"></div></div>
+
+<h2 id="crc">CRC: ciklično redundančno kodiranje</h2>
+<p>Podatkom dodamo ostanek pri deljenju z generatorskim polinomom stopnje n (ostanek ima n bitov). Odkrije vse napake do dolžine n bitov in nekatere daljše. Računamo samo z XOR in pomikom. Kalkulator je <a href="#crcD">na vrhu strani</a>.</p>
+<div class="tool steps"><div class="tag">Korak za korakom</div><ol>
+<li>Generator stopnje n, npr. x⁴ + x² + 1 = 10101 (n = 4). Podatkom dodamo n ničel.</li>
+<li>Delimo z XOR: kjer je vodilni bit 1, pod njim »odštejemo« generator.</li>
+<li>Zadnjih n bitov je ostanek; ta nadomesti dodane ničle → poslani niz.</li>
+<li>Prejemnik deli prejeti niz z istim generatorjem. Ostanek 0 pomeni, da napake ni zaznal.</li></ol></div>
+<p>Primera: g = 101, podatek 000101110 → CRC 11, poslano 00010111011. g = 10101, podatek 01010010 → CRC 1011, poslano 010100101011.</p>
+<div class="fact" data-facts="pov"></div>
+
+<h2 id="dostop">Dostop do skupnega medija</h2>
+<p>Če si več naprav deli medij in oddajata hkrati, pride do <b>trka</b>: signala se seštejeta in okvirja sta pokvarjena. Idealno: ena naprava dobi celotno hitrost H, M naprav pa vsaka v povprečju H/M.</p>
+<table class="stack"><thead><tr><th>Način</th><th>Princip</th><th>Trki</th><th>Protokoli</th></tr></thead><tbody>
+<tr><td>Delitev kanala</td><td>vsak dobi svoj časovni ali frekvenčni del</td><td>ne</td><td>TDMA, FDMA</td></tr>
+<tr><td>Izmenični dostop</td><td>oddaja, ko dobi pravico</td><td>ne</td><td>polling, podajanje žetona</td></tr>
+<tr><td>Naključni dostop</td><td>oddaja kdorkoli, trke razrešimo</td><td>da</td><td>ALOHA, CSMA, CSMA/CD, CSMA/CA</td></tr>
+</tbody></table>
+<div class="cols">
+<div class="panel"><b>TDMA</b><p>Časovne reže na isti frekvenci (GSM, sateliti). Brez trkov in pravično, a reže ostanejo neizkoriščene in potrebna je sinhronizacija. 4 naprave, ena tiho → 25 % kanala neizkoriščenega.</p></div>
+<div class="panel"><b>FDMA</b><p>Frekvenčni kanali, vsi oddajajo hkrati (radio, kabelska TV). Brez trkov in časovne sinhronizacije, a toga delitev in zaščitni pasovi.</p></div>
+<div class="panel"><b>Polling in žeton</b><p>Centralno vozlišče pošlje POLL, naprava odda DATA ali NAK; težava je single point of failure. Žeton kroži po obroču (Token Ring 802.5, FDDI, RPR 802.17).</p></div>
+</div>
+<h3>ALOHA (Havaji, 1970)</h3>
+<table class="stack"><thead><tr><th></th><th>Čista ALOHA</th><th>Razsekana ALOHA</th></tr></thead><tbody>
+<tr><td>Oddaja</td><td>kadarkoli</td><td>samo na začetku intervala</td></tr>
+<tr><td>Ranljivost</td><td>ves čas oddajanja</td><td>samo ob začetku</td></tr>
+<tr><td>Ob trku</td><td>naključen čas, nato ponovi</td><td>v naslednjem intervalu z verjetnostjo p</td></tr>
+<tr><td>Največja propustnost</td><td><b>≈ 18 %</b></td><td><b>≈ 37 %</b></td></tr>
+</tbody></table>
+<div class="bars" style="margin:6px 0 18px">
+<div class="muted">Največja izkoriščenost kanala</div>
+<div style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 10px;align-items:center;margin-top:6px">
+<span>Čista ALOHA</span><div style="background:var(--slate);width:18%;color:#fff;padding:2px 6px;border-radius:4px">18 %</div>
+<span>Razsekana</span><div style="background:var(--slate);width:37%;color:#fff;padding:2px 6px;border-radius:4px">37 %</div>
+<span>p-vztrajni CSMA</span><div style="background:var(--slate);width:52%;color:#fff;padding:2px 6px;border-radius:4px">52 %</div>
+<span>CSMA/CD</span><div style="background:var(--red);width:60%;color:#fff;padding:2px 6px;border-radius:4px">60 %</div>
+</div></div>
+<p><b>CSMA</b> pred oddajo posluša kanal. <b>Nevztrajni:</b> če je zasedeno, počaka naključen čas. <b>p-vztrajni:</b> posluša, ko se sprosti, odda z verjetnostjo p. <b>CSMA/CD</b> (Ethernet): ob trku preneha, pošlje jam signal in počaka naključen čas, ki se pri zaporednih trkih eksponentno podaljšuje.</p>
+<div class="tool steps"><div class="tag">Korak za korakom</div><h3>CSMA/CA (WiFi)</h3><p>Naprava ne more hkrati oddajati in sprejemati, zato trkov ne zazna, ampak se jim izogiba.</p><ol>
+<li>Kanal mora biti prost čas <b>DIFS</b>, nato naprava počaka še naključni <b>backoff</b>.</li>
+<li>(Neobvezno) pošlje <b>RTS</b>; prejemnik po SIFS odgovori s <b>CTS</b>. Ostale naprave za navedeni čas utihnejo.</li>
+<li>Pošlje podatkovni okvir.</li>
+<li>Prejemnik po <b>SIFS</b> potrdi z <b>ACK</b>. SIFS je krajši od DIFS, zato imajo odgovori prednost.</li></ol></div>
+
+<h2 id="ppp">SLIP in PPP</h2>
+<div class="cols">
+<div><p><b>SLIP</b> (1984): dvotočkovna povezava. END = 0xC0; v podatkih 0xC0 → 0xDB 0xDC, 0xDB → 0xDB 0xDD. Ne zna nadzora pretoka, avtentikacije, preverjanja napak niti dodelitve IP.</p></div>
+<div><p><b>PPP:</b> okvirjanje, CRC, samodejna dodelitev IP, avtentikacija (<b>PAP</b> v čistopisu, <b>CHAP</b> z izzivom in odgovorom). Okvir: Flag | Address (broadcast) | Control (0x03) | Protocol | Payload | FCS.</p></div>
+</div>
+
+<h2 id="ethernet">Ethernet (IEEE 802.3)</h2>
+<div class="encap" style="font-weight:500"><span style="background:#55606a">Preambula</span><span style="background:#2e6f8e">Ciljni MAC</span><span style="background:#2e6f8e">Izvorni MAC</span><span style="background:#c46a00">Type</span><span style="background:#1d4e66;flex:1">Podatki</span><span style="background:#e3120b">FCS (CRC-32)</span></div>
+<div class="cols">
+<div><p>Fizično: medij (UTP, koaks, optika), kodiranje, hitrosti 10 Mb/s–10 Gb/s. Povezavno: format okvirja, MAC, CRC-32, CSMA/CD. Oznake: <code>100BASE-T</code> (baker), <code>100BASE-FX</code> (optika, 1310 nm, 2 km), <code>1000BASE-SX</code> (večmodno, 850 nm).</p>
+<p>Nekoč vodilo s trki, danes <b>zvezda s stikalom</b> brez trkov. <b>Nepovezaven in nezanesljiv:</b> brez rokovanja in ACK; napake zazna CRC, za ostalo poskrbi TCP.</p></div>
+<div class="panel"><b>Kodiranje bitov</b>
+<p><b>Manchester</b> (10BASE-T): prehod sredi vsakega bita, pomembna je smer.</p>
+<p><b>4b/5b</b> (100BASE-FX): 4 bite zamenja s 5; ni dolgih zaporedij ničel, a 25 % več bitov.</p>
+<p><b>MLT-3:</b> 0 ohrani nivo, 1 ga premakne po vzorcu 0, +V, 0, −V.</p></div>
+</div>
+
+<h2 id="wifi">WiFi (IEEE 802.11)</h2>
+<p><b>Pasivna priključitev:</b> AP vsakih ~100 ms odda beacon (SSID, BSSID, kanal, hitrosti, varnost WPA2/WPA3). <b>Aktivna:</b> Probe request → Probe response → Association request → Association response.</p>
+<p>Okvir: kontrola (2 B) | trajanje (2 B) | naslov 1 = prejemnik | naslov 2 = oddajnik | naslov 3 = usmerjevalnik | zap. št. (2 B) | naslov 4 = WDS | podatki (do 2313 B) | CRC (4 B).</p>
+
+<h2 id="arp">MAC naslov in ARP</h2>
+<div class="cols">
+<div><p><b>MAC:</b> 48 bitov, 12 hex znakov (A3-12-5C-DE-F0-36). Leva polovica = proizvajalec, desna = adapter. Broadcast <code>FF:FF:FF:FF:FF:FF</code>, multicast predpona <code>01:00:5E</code>.</p>
+<p><b>ARP spoofing:</b> napadalec pošilja lažne odgovore, da se IP prehoda preslika v njegov MAC: prisluškovanje, man-in-the-middle ali DoS.</p></div>
+<div class="tool steps" style="margin-top:0"><div class="tag">Korak za korakom</div><h3>ARP</h3><ol>
+<li>A želi poslati paket na 192.168.1.20, a ne pozna MAC naslova.</li>
+<li>A pošlje <b>broadcast</b>: »Kdo ima 192.168.1.20?«</li>
+<li>Lastnik odgovori z <b>unicastom</b>: »To sem jaz, moj MAC je …«</li>
+<li>A si par (IP, MAC, TTL) zapiše v ARP tabelo (<code>arp -a</code>).</li></ol></div>
+</div>
+
+<h2 id="stikalo">Stikalo (switch)</h2>
+<div class="tool" id="sw"><div class="tag">Simulator</div><h3>Kako se stikalo uči</h3>
+<p>Pošiljaj okvirje med napravami in opazuj tabelo. Modro so vhodna vrata, rdeče izhodna.</p>
+<div class="row"><div><label for="swS">Od</label><select id="swS"><option>A</option><option>B</option><option>C</option><option>D</option></select></div><div><label for="swD">Za</label><select id="swD"><option>B</option><option>A</option><option>C</option><option>D</option><option value="*">vse (broadcast)</option></select></div><div style="flex:0 0 auto"><button id="swGo" class="red">Pošlji okvir</button></div><div style="flex:0 0 auto"><button id="swReset" class="ghost">Počisti tabelo</button></div></div>
+<div class="cols3" id="swPorts" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))"></div>
+<div class="out" id="swMsg"></div>
+<div id="swTab" style="margin-top:10px"></div></div>
+<p><b>Učenje</b> (izvorni MAC → vrata), <b>poplavljanje</b> (neznan cilj), <b>posredovanje</b> (znan cilj), <b>filtriranje</b> (cilj na istih vratih). Hierarhija: jedrna, porazdelitvena in dostopovna plast stikal. <b>VLAN</b> razdeli vrata upravljanega stikala v ločena omrežja; promet med njimi usmerja usmerjevalnik.</p>
+
+<div id="kviz" class="quiz" data-quiz="pov" data-title="Kviz: povezavna plast"></div>
+<h2>Kartice za ponavljanje</h2>
+<div data-cards="pov"></div>
+</main>

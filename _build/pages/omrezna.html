@@ -1,0 +1,127 @@
+4 · Omrežna plast · RK|Četrto poglavje interaktivnih zapiskov Računalniške komunikacije: posredovanje in usmerjanje, best effort, IPv4 naslovi in kalkulator podomrežij, DHCP, NAT, fragmentacija s kalkulatorjem, ICMP in traceroute, ujemanje najdaljše predpone, usmerjevalnik od znotraj, Dijkstrov algoritem po korakih, vektor razdalj in kviz.
+<section class="hero"><div class="wrap grid">
+<div><span class="kicker">Poglavje 4</span><h1>Omrežna plast</h1><p class="lead">Prenos med napravami v različnih omrežjih, po najprimernejši poti in čez več usmerjevalnikov. Transportna plast skrbi za proces–proces, omrežna za naprava–naprava.</p>
+<p style="color:#d7e7ef">Naloge: naslavljanje (IP), usmerjanje, obvestila o napakah (ICMP), delo z datagrami (fragmentacija, TTL, preverjanje glave), enkapsulacija segmenta v datagram.</p></div>
+<div style="background:var(--card);color:var(--ink);padding:16px;border-radius:12px">
+<div class="tag" style="font-size:13px;font-weight:600;color:var(--slate)">Kalkulator</div>
+<h3 style="margin-top:4px">Podomrežja IPv4</h3>
+<div class="row"><div><label for="snIp">Naslov s predpono</label><input id="snIp" value="10.217.123.7/20"></div><div><label for="snIp2">Drug naslov (neobvezno)</label><input id="snIp2" placeholder="npr. 10.217.127.1"></div><div style="flex:0 0 auto"><button id="snBtn" class="red">Izračunaj</button></div></div>
+<div class="out" id="snOut"></div><div id="snSame"></div>
+</div>
+</div></section>
+<main class="wrap">
+<nav class="toc" aria-label="Vsebina"><a href="#posredovanje">Posredovanje</a><a href="#storitve">Best effort</a><a href="#ipv4">IPv4</a><a href="#dhcp">DHCP</a><a href="#nat">NAT</a><a href="#fragmentacija">Fragmentacija</a><a href="#icmp">ICMP</a><a href="#tabela">Posredovalna tabela</a><a href="#usmerjevalnik">Usmerjevalnik</a><a href="#algoritmi">Algoritmi</a><a href="#multicast">Broadcast, multicast</a><a href="#kviz">Kviz</a></nav>
+
+<h2 id="posredovanje">Posredovanje in usmerjanje</h2>
+<p>Enote po plasteh: aplikacija → <b>sporočilo</b>, transportna → <b>segment</b>, omrežna → <b>datagram</b>, povezavna → <b>okvir</b>, fizična → <b>biti</b>.</p>
+<div class="cols">
+<div class="tool steps" style="margin-top:0"><div class="tag">Korak za korakom</div><h3>Posredovanje (lokalno)</h3><ol>
+<li>Datagram prispe na vhodni vmesnik.</li><li>Usmerjevalnik preveri glavo in prebere ciljni naslov.</li><li>V posredovalni tabeli poišče najboljše ujemanje.</li><li>Datagram pošlje na izhodni vmesnik.</li><li>TTL zmanjša za 1; pri TTL = 0 datagram uniči, da ne kroži v nedogled.</li></ol></div>
+<div><h3 style="margin-top:0">Usmerjanje (globalno)</h3><p>Usmerjevalniki si izmenjujejo podatke o dosegljivih omrežjih, zgradijo usmerjevalno tabelo, izberejo najboljšo pot (najmanj skokov, najnižja metrika) in jo sproti posodabljajo.</p>
+<div class="fact"><b>Pomni</b>Usmerjanje določi pot, posredovanje pa paket po tej poti premakne.</div></div>
+</div>
+
+<h2 id="storitve">Storitve in »best effort«</h2>
+<p>Možne storitve: zagotovljena dostava, dostava v zagotovljenem času, pravilen vrstni red, minimalna pasovna širina, majhen <b>jitter</b> (nihanje razmika med paketi; poslani na 20 ms, prejeti na 30 ms → jitter 10 ms).</p>
+<table class="stack"><thead><tr><th>Omrežje</th><th>Model</th><th>Pasovna širina</th><th>Brez izgub</th><th>Vrstni red</th><th>Čas</th><th>Zamašitev</th></tr></thead><tbody>
+<tr><td>Internet</td><td>best effort</td><td>ne</td><td>ne</td><td>ne</td><td>ne</td><td>ne</td></tr>
+<tr><td>ATM</td><td>CBR</td><td>konstantna</td><td>da</td><td>da</td><td>da</td><td>ni zamašitev</td></tr>
+<tr><td>ATM</td><td>ABR</td><td>minimalna</td><td>ne</td><td>da</td><td>ne</td><td>da</td></tr>
+</tbody></table>
+
+<h2 id="ipv4">IPv4 naslavljanje</h2>
+<div class="cols">
+<div><p><b>Omrežni vmesnik</b> je točka povezave z omrežjem: fizičen (mrežna kartica) ali virtualen (VM, VPN, Docker). Loopback <code>127.0.0.1</code> kaže na napravo samo.</p>
+<p><b>IPv4 naslov</b> ima 32 bitov = 4 oktete, teoretično 2³² ≈ 4,29 milijarde naslovov. Ima <b>omrežni del</b> in <b>del naprave</b> (ulica + hišna številka). <b>Maska</b>: enice so omrežni del (255.255.255.0 = /24). Napravi sta v istem podomrežju, če je <b>naslov AND maska</b> enak.</p>
+<p><b>CIDR:</b> poljubna dolžina predpone. Broadcast = same enice v delu naprave; usmerjevalnik ga ne posreduje. Število naprav = 2<sup>32 − n</sup> − 2.</p></div>
+<div><table class="stack"><thead><tr><th>Razred</th><th>1. oktet</th><th>Maska</th></tr></thead><tbody>
+<tr><td>A</td><td>1–126</td><td>/8</td></tr><tr><td>B</td><td>128–191</td><td>/16</td></tr><tr><td>C</td><td>192–223</td><td>/24</td></tr></tbody></table>
+<p class="muted">Razredi so zgodovinski; danes velja CIDR.</p></div>
+</div>
+<p>Organizacija dobi del prostora ISP-ja (ISP 200.23.16.0/20 → org. 1: 200.23.16.0/23, org. 2: 200.23.18.0/23 …), ISP pa od ICANN/IANA. <b>Agregacija:</b> ISP navzven oglašuje en sam prefiks za vse organizacije.</p>
+
+<h2 id="dhcp">DHCP</h2>
+<div class="tool steps"><div class="tag">Korak za korakom · strežnik port 67, odjemalec port 68</div><ol>
+<li><b>Discover</b> od 0.0.0.0 na 255.255.255.255: »Je tu DHCP strežnik?«</li>
+<li><b>Offer:</b> »Lahko ti dam 223.1.2.4« (z življenjsko dobo, npr. 3600 s).</li>
+<li><b>Request:</b> »Rad bi ta naslov.« Potreben, ker lahko odgovori več strežnikov.</li>
+<li><b>ACK:</b> »Zdaj je tvoj.«</li></ol></div>
+
+<h2 id="nat">NAT</h2>
+<div class="cols">
+<div><p>NAT rešuje pomanjkanje IPv4 s privatnimi naslovi; omrežje je navzven ena naprava.</p>
+<table class="stack"><thead><tr><th>Obseg</th><th>Prefiks</th><th>Naslovov</th></tr></thead><tbody>
+<tr><td>10.0.0.0 – 10.255.255.255</td><td>10.0.0.0/8</td><td>2²⁴</td></tr>
+<tr><td>172.16.0.0 – 172.31.255.255</td><td>172.16.0.0/12</td><td>2²⁰</td></tr>
+<tr><td>192.168.0.0 – 192.168.255.255</td><td>192.168.0.0/16</td><td>2¹⁶</td></tr></tbody></table></div>
+<div class="tool steps" style="margin-top:0"><div class="tag">Korak za korakom</div><ol>
+<li>Izhodni datagram: <code>192.168.1.10:5000</code> → usmerjevalnik zamenja v <code>88.12.5.7:61001</code>.</li>
+<li>Preslikavo si zapomni v NAT tabeli.</li>
+<li>Odgovor pride na <code>88.12.5.7:61001</code>.</li>
+<li>Po tabeli zamenja cilj nazaj v <code>192.168.1.10:5000</code>.</li></ol></div>
+</div>
+<p><b>Prednosti:</b> en javni IP za celo omrežje (16-bitni port → do 65.536 preslikav), notranje naprave niso dostopne od zunaj, notranje naslove lahko menjamo neodvisno od ISP. <b>Kritika:</b> 3. plast posega v 4. (porte), težave s strežniki za NAT-om, krši end-to-end argument. Prava rešitev je IPv6. Orodja: Angry IP Scanner, Nmap.</p>
+<div class="fact" data-facts="omr"></div>
+
+<h2 id="fragmentacija">Fragmentacija</h2>
+<p><b>MTU</b> je največja velikost okvirja: Ethernet 1500 B, WiFi 2304 B, PPPoE 1492 B, VPN ~1400 B. Večji datagram se razbije na fragmente, sestavi ga šele cilj. Offset je v enotah po 8 B, zato so podatki vseh fragmentov razen zadnjega večkratnik 8. fragflag = 1 pomeni, da sledijo še fragmenti.</p>
+<div class="tool"><div class="tag">Kalkulator</div>
+<div class="row"><div><label for="frLen">Velikost datagrama [B] (z 20 B glave)</label><input id="frLen" type="number" value="4000"></div><div><label for="frMtu">MTU [B]</label><input id="frMtu" type="number" value="1500"></div><div style="flex:0 0 auto"><button id="frBtn">Razbij</button></div></div><div class="out" id="frOut"></div></div>
+
+<h2 id="icmp">ICMP in traceroute</h2>
+<div class="cols">
+<div><p>ICMP (RFC 792) prenaša sporočila o napakah in diagnostiko; potuje v IP datagramu (protokol 1). Sporočilo o napaki vsebuje IP glavo in prvih 8 B originalnega datagrama.</p>
+<table><thead><tr><th>Tip</th><th>Koda</th><th>Pomen</th></tr></thead><tbody>
+<tr><td>0</td><td>0</td><td>echo reply (pong)</td></tr><tr><td>3</td><td>0–3</td><td>cilj nedosegljiv: omrežje / gostitelj / protokol / vrata</td></tr><tr><td>3</td><td>6 / 7</td><td>ciljno omrežje / gostitelj neznan</td></tr><tr><td>8</td><td>0</td><td>echo request (ping)</td></tr><tr><td>11</td><td>0</td><td>TTL expired</td></tr><tr><td>12</td><td>0</td><td>slaba IP glava</td></tr></tbody></table></div>
+<div class="tool steps" style="margin-top:0"><div class="tag">Korak za korakom</div><h3>Traceroute</h3><ol>
+<li>Izvor pošlje UDP paket s TTL = 1.</li><li>Prvi usmerjevalnik zmanjša TTL na 0, paket zavrže in vrne ICMP tip 11 (s svojim IP). Izvor izmeri čas.</li><li>Izvor pošlje paket s TTL = 2, nato 3 … in tako odkrije vsak naslednji skok.</li><li>Ko paket doseže cilj, ta vrne ICMP tip 3, koda 3 (port unreachable). Konec.</li></ol></div>
+</div>
+
+<h2 id="tabela">Posredovalna tabela in najdaljša predpona</h2>
+<p>V datagramskem omrežju vsak paket potuje samostojno in odloča samo ciljni IP. Tabela vsebuje CIDR prefikse; če se naslov ujema z več vnosi, zmaga <b>najdaljša predpona</b>.</p>
+<div class="tool"><div class="tag">Interaktivno</div>
+<div class="cols"><div id="lpmTab"></div><div>
+<div class="row"><div><label for="lpmIp">Ciljni naslov</label><input id="lpmIp" value="200.23.24.170"></div><div style="flex:0 0 auto"><button id="lpmBtn" class="red">Poišči</button></div></div>
+<p class="muted" style="margin-top:8px">Poskusi: <button class="ghost" data-lpm="200.23.22.161" style="min-height:36px;padding:4px 10px">200.23.22.161</button> <button class="ghost" data-lpm="200.23.29.5" style="min-height:36px;padding:4px 10px">200.23.29.5</button> <button class="ghost" data-lpm="8.8.8.8" style="min-height:36px;padding:4px 10px">8.8.8.8</button></p>
+<div class="out" id="lpmOut"></div></div></div></div>
+
+<h2 id="usmerjevalnik">Usmerjevalnik od znotraj</h2>
+<p>Nalogi: izvajanje usmerjevalnega protokola (OSPF, BGP, RIP, EIGRP) in posredovanje z vhodov na izhode. Vhod: fizična (signal → biti) → povezavna (odstrani Ethernet glavo) → omrežna (ciljni IP, tabela, po potrebi FIFO vrsta).</p>
+<div class="cols3">
+<div class="panel"><b>Prek pomnilnika</b><p>Krmili CPE; vsak paket gre 2× čez vodilo, propustnost je ½ vodila.</p></div>
+<div class="panel"><b>Prek skupnega vodila</b><p>En prenos na paket, a hkrati le en paket.</p></div>
+<div class="panel"><b>Crossbar</b><p>Vsak vhod z vsakim izhodom, vzporedno delovanje.</p></div>
+</div>
+<p style="margin-top:14px"><b>HOL blokiranje:</b> paket na čelu vhodne vrste čaka na zaseden izhod in blokira pakete za seboj, ki imajo proste izhode. <b>Izhodna vrsta:</b> če je jedro hitrejše od izhoda, nastajajo zakasnitve in ob prepolni vrsti izgube. Velikost medpomnilnika je povezana z RTT (čas tja in nazaj), hitrostjo povezave C in številom TCP tokov N.</p>
+
+<h2 id="algoritmi">Usmerjevalni algoritmi</h2>
+<p>Omrežje je graf z utežmi; algoritmi iščejo najcenejšo pot (čas, skoki, cena). Delitve: statični ali dinamični, ena ali več poti, centralizirani ali porazdeljeni.</p>
+<div class="tool" id="dj"><div class="tag">Interaktivno</div><h3>Dijkstrov algoritem po korakih</h3>
+<div class="row"><div><label for="djS">Izvor</label><select id="djS"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div><div><label for="djT">Cilj (pot na koncu)</label><select id="djT"><option>F</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div>
+<div style="flex:0 0 auto"><button id="djPrev" class="ghost">Nazaj</button></div><div style="flex:0 0 auto"><button id="djNext" class="red">Naslednji korak</button></div><div style="flex:0 0 auto"><button id="djEnd" class="ghost">Na konec</button></div></div>
+<svg class="fig" id="djG" viewBox="0 0 600 300" style="margin-top:12px" role="img" aria-label="Graf omrežja"></svg>
+<div class="out" id="djMsg"></div><div class="scroll" id="djTab"></div>
+<p class="muted">Modre povezave tvorijo drevo najkrajših poti, rdeče je pot do cilja. Številke nad vozlišči so trenutne cene.</p></div>
+<div class="cols">
+<div><p><b>Dijkstra:</b> cena do izvora 0, ostalih ∞. Iz prioritetne vrste vzamemo vozlišče z najnižjo ceno; za vsakega soseda izračunamo ceno prek njega in jo zamenjamo, če je nižja. Pot preberemo nazaj po stolpcu »prejšnje«.</p>
+<p><b>Bellman-Ford</b> (porazdeljeno): vsak usmerjevalnik ima ocene do vseh ciljev in si jih s sosedi izmenjuje (npr. vsakih 30 s ali ob spremembi).</p>
+<div class="formula">D<sub>x</sub>(y) = min<sub>v</sub> { C(x,v) + D<sub>v</sub>(y) }</div>
+<p>Primer: J do C prek I = 10 + 18 = 28.</p></div>
+<div><table class="stack"><thead><tr><th></th><th>Vektor razdalj</th><th>Stanje povezav</th></tr></thead><tbody>
+<tr><td>Vidi</td><td>samo sosede</td><td>celo topologijo</td></tr>
+<tr><td>Pošilja</td><td>celo tabelo, samo sosedom</td><td>svoje povezave, vsem (flooding)</td></tr>
+<tr><td>Izračun</td><td>Bellman-Ford</td><td>Dijkstra</td></tr>
+<tr><td>Težave</td><td>počasno, count to infinity</td><td>velika omrežja, počasno obveščanje</td></tr></tbody></table></div>
+</div>
+<p>Drugi pristopi: <b>po več poteh</b> (delež prometa na pot, load balancing), <b>centralizirano</b> (centralno vozlišče izračuna in razpošlje tabele), <b>izolirano</b>: hot potato (najkrajša izhodna vrsta), poplavljanje, selektivno poplavljanje.</p>
+
+<h2 id="multicast">Broadcast in multicast</h2>
+<div class="cols">
+<div class="panel"><b>Broadcast</b><p>Vsem v omrežju. Zanke preprečimo z vpetim drevesom ali z <b>RPF</b>: paket posredujem le, če je prišel po vmesniku, ki je moja pot nazaj do izvora; sicer ga zavržem.</p></div>
+<div class="panel"><b>Multicast</b><p>Samo članom skupine. Naprava se prijavi z <b>IGMP</b> (npr. skupina 239.1.1.1), usmerjevalnik si zapomni, na katera vrata pošilja skupino.</p></div>
+</div>
+
+<div id="kviz" class="quiz" data-quiz="omr" data-title="Kviz: omrežna plast"></div>
+<h2>Kartice za ponavljanje</h2>
+<div data-cards="omr"></div>
+</main>
